@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">AI Resume Analyzer</div>
+        <span class="tag">Powered by Gemini AI</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <h1>Make Your Resume <span>Job Ready</span></h1>
+
+            <p>
+                Upload your resume and let AI analyze your skills,
+                experience and job compatibility.
+            </p>
+        </section>
+
+        <section class="upload-card">
+
+            <h2>Analyze Your Resume</h2>
+
+            <p class="subtitle">
+                Upload your PDF resume and select your target job role.
+            </p>
+
+            <form id="resumeForm">
+
+                <label for="resume">Upload Your Resume</label>
+
+                <input
+                    type="file"
+                    id="resume"
+                    name="resume"
+                    accept=".pdf"
+                    required
+                >
+
+                <label for="job_role">Target Job Role</label>
+
+                <input
+                    type="text"
+                    id="job_role"
+                    name="job_role"
+                    placeholder="Example: Python Developer"
+                    required
+                >
+
+                <button type="submit" id="analyzeBtn">
+                    Analyze My Resume
+                </button>
+
+            </form>
+
+            <p id="status" aria-live="polite"></p>
+
+        </section>
+
+        <section id="result" class="result-card">
+
+            <h2>Your AI Resume Analysis</h2>
+
+            <div id="analysis"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>AI Resume Analyzer | Powered by Google Gemini</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
